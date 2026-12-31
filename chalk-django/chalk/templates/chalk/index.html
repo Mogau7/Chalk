@@ -1,0 +1,148 @@
+<html>
+    <html lang="en">
+        <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+            <meta name="theme-color" content="#0b0d17">
+                <title>Chalk: learn it by writing it</title>
+                <meta name="description" content="Describe what you want and Chalk writes the code. Pick a topic and it teaches you. Any programming language.">
+                <meta name="csrf-token" content="{{ csrf_token }}">
+                <link rel="icon" href="{% static 'chalk/logo.svg' %}" type="image/svg+xml">
+                <link rel="stylesheet" href="{% static 'chalk/style.css' %}">
+            </head>
+            
+            <body class="lock">
+            <div id="intro">
+                <canvas id="ic">
+                </canvas>
+                <svg class="hid" viewBox="0 0 48 48" aria-hidden="true">
+                    <path id="p0" d="M44 24A20 20 0 1 1 4 24A20 20 0 1 1 44 24"/>
+                    <path id="p1" d="M20 14Q16 14 16 18V21Q16 24 13 24Q16 24 16 27V30Q16 34 20 34"/>
+                    <path id="p2" d="M28 14Q32 14 32 18V21Q32 24 35 24Q32 24 32 27V30Q32 34 28 34"/>
+                </svg>
+                <div class="iwrap">
+                    <div class="iw">CHALK</div>
+                    <div class="sl">LEARN IT BY WRITING IT.</div>
+                </div>
+                <button class="skip" id="skip">SKIP</button>
+            </div>
+
+            <div id="gl"></div>
+            <header>
+                <span class="lg" data-logo="34"></span>CHALK</header>
+                <nav class="spine" aria-label="Sections">
+                    <button class="nd on" data-t="write"><i></i><span>Write</span>
+                    </button>
+                    <button class="nd" data-t="learn"><i></i><span>Learn</span>
+                    </button>
+                    <button class="nd" data-t="explain"><i></i><span>Explain</span></button>
+                    <button class="nd" id="nSet"><i></i><span>Settings</span></button>
+                </nav>
+
+            <main>
+                <h1 class="serif" id="h1"></h1>
+                <p class="lead" id="ld"></p>
+                <div class="card">
+                    <label for="lang">Language</label>
+                    <input id="lang" list="ll" placeholder="Any language, e.g. Python, Rust, COBOL" autocomplete="off" maxlength="40">
+                    <datalist id="ll"></datalist>
+                    <div class="chips" id="lc"></div>
+                </div>
+
+            <section data-p="write">
+                <div class="card">
+                    <label for="wt">What should it do?</label>
+                    <textarea id="wt" placeholder="e.g. read a CSV file and print the average of the third column" maxlength="1500"></textarea>
+                    <div class="btns">
+                        <button class="lb" id="wgo">Write the code</button>
+                        <button class="lb sm" id="wst" hidden>Stop</button>
+                    </div>
+                </div>
+
+                <div class="out" id="wo" aria-live="polite" aria-busy="false" hidden></div>
+                <div class="chips" id="wf" hidden></div>
+            </section>
+
+            <section data-p="learn" hidden>
+                <div class="card">
+                    <label for="lt">Topic</label>
+                    <input id="lt" placeholder="e.g. loops, pointers, async/await" maxlength="80">
+                    <div class="chips" id="lz">
+                </div>
+
+                    <div id="lrw" hidden>
+                        <label>Recent lessons</label>
+                        <div class="chips" id="lr">
+                    </div>
+                </div>
+                
+                <label for="lv">Level</label>
+                <select id="lv">
+                    <option>Beginner</option>
+                    <option>Intermediate</option>
+                    <option>Advanced</option>
+                </select>
+                
+                <div class="btns">
+                    <button class="lb" id="lgo">Teach me</button>
+                    <button class="lb sm" id="lst" hidden>Stop</button>
+                </div>
+            </div>
+
+                <div class="out" id="lo" aria-live="polite" aria-busy="false" hidden></div>
+                <div class="card" id="lans" hidden>
+                    <label for="la">Your answer</label>
+                    <textarea id="la" class="mono" placeholder="Write your attempt here" maxlength="4000"></textarea>
+                    <div class="btns">
+                        <button class="lb" id="lck">Check my answer</button>
+                        <button class="lb sm" id="lnx">Next lesson</button>
+                    </div>
+                </div>
+                
+                <div class="out" id="lco" aria-live="polite" aria-busy="false" hidden></div>
+            </section>
+
+            <section data-p="explain" hidden>
+                <div class="card">
+                    <label for="et">Paste your code</label>
+                    <textarea id="et" class="mono" placeholder="Paste any code here" maxlength="6000"></textarea>
+                    <div class="btns">
+                        <button class="lb" id="ego">Explain it</button>
+                        <button class="lb" id="ebg">Find bugs</button>
+                        <button class="lb sm" id="est" hidden>Stop</button>
+                    </div>
+                </div>
+                <div class="out" id="eo" aria-live="polite" aria-busy="false" hidden></div>
+            </section>
+
+                <div class="msg bad" id="err" role="alert" aria-live="polite"></div>
+            </main>
+
+            <aside id="set" aria-label="Settings">
+                <h3><span class="lg" data-logo="26"></span>SETTINGS</h3>
+                <label for="sl">Default language</label>
+                <input id="sl" list="ll" maxlength="40" placeholder="e.g. Python">
+                <label for="sz">Code text size</label>
+                <select id="sz">
+                    <option value="13px">Small</option>
+                    <option value="14px">Normal</option>
+                    <option value="16px">Large</option>
+                    <option value="18px">Extra large</option>
+                </select>
+
+                <div class="row">
+                    <span>Cursor glow</span>
+                    <input type="checkbox" id="sg">
+                </div>
+                <div class="row">
+                    <span>Play intro on load</span>
+                    <input type="checkbox" id="si">
+                </div>
+                <p class="btns">
+                    <button class="lb sm" id="sdone">Done</button>
+                    <button class="lb sm" id="srs">Reset</button>
+                </p>
+            </aside>
+        <script src="{% static 'chalk/app.js' %}"></script>
+    </body>
+</html>
